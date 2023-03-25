@@ -126,4 +126,44 @@ body에 들어갈 json
 }
 ```
 
+## Quiz (퀴즈)
+
+- 퀴즈 목록
+  - URL: `GET` `/api/quiz`
+  - Header: `Content-Type: application/x-www-form-urlencoded`
+  - Param: `page=1&category=CS&type=SHORT_ANSWER`
+    - `page`: 1 이상 자연수
+    - `category`: (optional) CS 카테고리 문자열
+    - `type`: SHORT_ANSWER | LONG_ANSWER | CHOICE_ANSWER (대소문자 주의)
+
+
+- 퀴즈 make
+  - URL: `POST` `/api/post/make`
+  - Header: `Content-Type: application/json`
+```json
+{
+  "title": "퀴즈 제목",                                   // required
+  "description": "문제 설명",                             // required
+  "answer": "정답",                                      // required
+  "category": "CS",                                     // required
+  "type": SHORT_ANSWER | LONG_ANSWER | CHOICE_ANSWER    // required
+}
+```
+
+
+- 퀴즈 update
+  - URL: `PUT` `/api/post/update` (HTTP Method `PUT` 주의!)
+  - Header: `Content-Type: application/json`
+
+> ❗️ 존재하지 않는 퀴즈 ID를 넣는 경우 ITEM_NOT_FOUND 에러가 발생합니다.
+```json
+{
+  "id": 1                                               // required
+  "title": "퀴즈 제목",                                   // required
+  "description": "문제 설명",                             // required
+  "answer": "정답",                                      // required
+  "category": "CS",                                     // required
+  "type": SHORT_ANSWER | LONG_ANSWER | CHOICE_ANSWER    // required
+}
+```
 
